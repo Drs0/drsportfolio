@@ -1404,39 +1404,6 @@ main {
 }
 
 @media (max-width: 900px) {
-  :root[data-theme="light"] .hero-section {
-    min-height: auto;
-  }
-
-  :root[data-theme="light"] .hero-copy {
-    min-height: 400px;
-    overflow: hidden;
-    border-radius: 24px;
-    padding: 32px;
-    background:
-      radial-gradient(circle at 50% 40%, rgb(255 255 255 / 22%), transparent 38%),
-      var(--primary-container);
-    color: white;
-  }
-
-  :root[data-theme="light"] .availability {
-    display: none;
-  }
-
-  :root[data-theme="light"] .role-pill,
-  :root[data-theme="light"] .hero-copy h1,
-  :root[data-theme="light"] .hero-copy p:not(.role-pill) {
-    color: white;
-  }
-
-  :root[data-theme="light"] .hero-copy h1 span {
-    color: white;
-  }
-
-  :root[data-theme="light"] .hero-actions {
-    display: none;
-  }
-
   :root[data-theme="light"] .top-mail {
     color: var(--on-surface-variant);
   }

@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
-
 import { sendContactEmail, type ContactFormState } from "@/app/actions";
+import { useLanguage } from "./LanguageContext";
 
 const initialContactFormState: ContactFormState = {
   status: "idle",
@@ -10,6 +10,7 @@ const initialContactFormState: ContactFormState = {
 };
 
 export function ContactForm() {
+  const { t } = useLanguage();
   const formRef = useRef<HTMLFormElement>(null);
   const [state, formAction, pending] = useActionState(
     sendContactEmail,
@@ -26,20 +27,20 @@ export function ContactForm() {
     <form ref={formRef} action={formAction} className="contact-form">
       <div className="contact-form__grid">
         <label>
-          <span>Name</span>
+          <span>{t.contact.name}</span>
           <input name="name" required type="text" autoComplete="name" />
         </label>
         <label>
-          <span>Email</span>
+          <span>{t.contact.email}</span>
           <input name="email" required type="email" autoComplete="email" />
         </label>
       </div>
       <label>
-        <span>Subject</span>
+        <span>{t.contact.subject}</span>
         <input name="subject" type="text" />
       </label>
       <label>
-        <span>Message</span>
+        <span>{t.contact.message}</span>
         <textarea name="message" required rows={6} />
       </label>
       <input
@@ -53,7 +54,7 @@ export function ContactForm() {
         <span className="material-symbols" aria-hidden="true">
           mail
         </span>
-        {pending ? "Sending..." : "Send Message"}
+        {pending ? t.contact.sending : t.contact.send}
       </button>
       {state.message ? (
         <p

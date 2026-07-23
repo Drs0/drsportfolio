@@ -1,26 +1,36 @@
 "use client";
 
 import { useState } from "react";
+import { useCvModal } from "./CvModalContext";
+import { useLanguage } from "./LanguageContext";
 
 const closeAnimationMs = 180;
 
-const navItems = [
-  { href: "#about", icon: "home", label: "Home" },
-  { href: "#skills", icon: "bolt", label: "Skills" },
-  { href: "#experience", icon: "work", label: "Experience" },
-  { href: "#projects", icon: "code", label: "Projects" },
-  {
-    href: "/abderrahman-ait-taleb-cv.pdf",
-    icon: "download",
-    label: "Download CV",
-    download: true,
-  },
-  { href: "#contact", icon: "mail", label: "Contact" },
-];
+interface NavItem {
+  href?: string;
+  icon: string;
+  label: string;
+  isCv?: boolean;
+}
 
 export function FloatingNav() {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
+  const { openCvModal } = useCvModal();
+
+  const navItems: NavItem[] = [
+    { href: "#about", icon: "home", label: t.nav.home },
+    { href: "#skills", icon: "bolt", label: t.nav.skills },
+    { href: "#experience", icon: "work", label: t.nav.experience },
+    { href: "#projects", icon: "code", label: t.nav.projects },
+    {
+      icon: "download",
+      label: t.nav.downloadCv,
+      isCv: true,
+    },
+    { href: "#contact", icon: "mail", label: t.nav.contact },
+  ];
 
   function closeMenu() {
     if (!isOpen || isClosing) {
@@ -65,19 +75,37 @@ export function FloatingNav() {
       </button>
       {isOpen ? (
         <nav className="floating-nav__menu" aria-label="Quick navigation">
-          {navItems.map((item) => (
-            <a
-              href={item.href}
-              key={item.label}
-              download={item.download}
-              onClick={item.download ? undefined : closeMenu}
-            >
-              <span className="material-symbols" aria-hidden="true">
-                {item.icon}
-              </span>
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            if (item.isCv) {
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => {
+                    closeMenu();
+                    openCvModal();
+                  }}
+                >
+                  <span className="material-symbols" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                  {item.label}
+                </button>
+              );
+            }
+            return (
+              <a
+                href={item.href}
+                key={item.label}
+                onClick={closeMenu}
+              >
+                <span className="material-symbols" aria-hidden="true">
+                  {item.icon}
+                </span>
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
       ) : null}
     </div>

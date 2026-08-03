@@ -342,6 +342,26 @@ export function PortfolioView({ socials }: PortfolioViewProps) {
           <div className="education-grid">
             <article className="education-panel">
               <h2>{t.education.title}</h2>
+              <div className="education-entry cert-entry">
+                <div className="education-entry__header">
+                  <span>{t.education.certPeriod}</span>
+                  <a
+                    className="cert-link-badge"
+                    href={t.education.certUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span className="material-symbols" aria-hidden="true">
+                      verified
+                    </span>
+                    {t.education.certVerify}
+                  </a>
+                </div>
+                <h3>{t.education.certTitle}</h3>
+                <p className="cert-issuer">{t.education.certIssuer}</p>
+                <p className="cert-details">{t.education.certDetails}</p>
+              </div>
+
               <div className="education-entry">
                 <span>{t.education.diplomaPeriod}</span>
                 <h3>{t.education.diplomaTitle}</h3>

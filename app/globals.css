@@ -110,8 +110,16 @@ ul {
     "opsz" 24;
 }
 
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
 .portfolio-shell {
   min-height: 100vh;
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
 .top-appbar {
@@ -119,6 +127,8 @@ ul {
   top: 0;
   z-index: 50;
   width: 100%;
+  height: 64px;
+  max-height: 64px;
   border-bottom: 1px solid color-mix(in srgb, var(--outline-variant), transparent 35%);
   background: color-mix(in srgb, var(--surface-lowest), transparent 16%);
   backdrop-filter: blur(12px);
@@ -128,7 +138,7 @@ ul {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
   width: min(var(--container), calc(100% - 32px));
   height: 64px;
   margin: 0 auto;
@@ -150,6 +160,15 @@ ul {
   gap: 8px;
   color: var(--primary);
   font-size: 1.15rem;
+  white-space: nowrap;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.brand-mark strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .desktop-nav {
@@ -840,18 +859,65 @@ main {
 }
 
 .education-entry {
-  border-left: 4px solid var(--primary);
-  padding-left: 16px;
+  border-inline-start: 4px solid var(--primary);
+  padding-inline-start: 16px;
 }
 
 .education-entry+.education-entry {
+  margin-top: 20px;
   border-color: var(--outline-variant);
+}
+
+.education-entry__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cert-link-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--primary), transparent 60%);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary), transparent 90%);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  transition: transform 150ms ease, background 150ms ease;
+}
+
+.cert-link-badge:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--primary), transparent 80%);
+}
+
+.cert-link-badge .material-symbols {
+  font-size: 0.95rem;
 }
 
 .education-entry h3 {
   margin-top: 8px;
   color: var(--on-background);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.cert-issuer {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.cert-details {
+  margin-top: 6px;
+  color: var(--on-surface-variant);
+  font-size: 0.825rem;
+  line-height: 1.5;
 }
 
 .location-panel {
@@ -943,7 +1009,11 @@ main {
 
 .contact-form__website {
   position: absolute;
-  left: -100vw;
+  top: -9999px;
+  inset-inline-start: -9999px;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
 }
 
 .contact-status {
@@ -1100,7 +1170,7 @@ main {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   :root {
     --section-gap: 64px;
   }
@@ -1113,12 +1183,43 @@ main {
     width: 100%;
     height: 64px;
     padding: 0 16px;
+    gap: 12px;
   }
 
   main {
     width: 100%;
     padding-top: 88px;
   }
+}
+
+@media (max-width: 600px) {
+  .brand-mark {
+    font-size: 1rem;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .top-mail {
+    display: none;
+  }
+
+  .top-appbar__inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-mark {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 1024px) {
 
   .hero-section {
     display: grid;
@@ -1703,7 +1804,7 @@ main {
 .language-toggle__dropdown {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
+  inset-inline-end: 0;
   z-index: 1000;
   display: flex;
   flex-direction: column;
@@ -1716,11 +1817,6 @@ main {
   box-shadow: var(--shadow-strong);
   backdrop-filter: blur(12px);
   animation: floatingMenuIn 180ms ease both;
-}
-
-[dir="rtl"] .language-toggle__dropdown {
-  right: auto;
-  left: 0;
 }
 
 .language-toggle__option {
@@ -1772,10 +1868,48 @@ main {
 }
 
 /* RTL Layout Adjustments */
+html[lang="ar"],
 html[dir="rtl"] {
   direction: rtl;
+  font-family: 'Tajawal', var(--font-sans), system-ui, -apple-system, sans-serif;
 }
 
 html[dir="rtl"] .connect-card a .material-symbols {
   transform: rotate(180deg);
+}
+
+html[dir="rtl"] .summary-card {
+  border-left: 0;
+  border-right: 4px solid var(--primary);
+}
+
+html[dir="rtl"] .location-panel,
+html[dir="rtl"] .hero-copy {
+  text-align: right;
+}
+
+html[dir="rtl"] .timeline-item .timeline-card {
+  text-align: left;
+}
+
+@media (max-width: 1024px) {
+  html[dir="rtl"] .timeline {
+    margin-left: 0;
+    margin-right: 16px;
+    border-left: 0;
+    border-right: 2px solid var(--primary);
+    padding-left: 0;
+    padding-right: 28px;
+  }
+
+  html[dir="rtl"] .timeline-item::before {
+    left: auto;
+    right: -38px;
+  }
+
+  html[dir="rtl"] .timeline-item:nth-child(even) .timeline-card,
+  html[dir="rtl"] .timeline-item:nth-child(even) .timeline-list,
+  html[dir="rtl"] .timeline-item:nth-child(odd) .timeline-card {
+    text-align: right;
+  }
 }

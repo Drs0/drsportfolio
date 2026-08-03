@@ -14,19 +14,8 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-function getInitialLanguage(): Language {
-  if (typeof window === "undefined") {
-    return "en";
-  }
-  const saved = localStorage.getItem(STORAGE_KEY) as Language | null;
-  if (saved && (saved === "en" || saved === "fr" || saved === "ar")) {
-    return saved;
-  }
-  return "en";
-}
-
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(getInitialLanguage);
+  const [language, setLanguageState] = useState<Language>("en");
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
@@ -38,10 +27,17 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    // Sync attributes on mount
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-  }, [language]);
+    // Read saved language preference after hydration to avoid SSR/hydration mismatches
+    const saved = localStorage.getItem(STORAGE_KEY) as Language | null;
+    const initialLang = saved && (saved === "en" || saved === "fr" || saved === "ar") ? saved : "en";
+    
+    if (initialLang !== "en") {
+      setLanguageState(initialLang);
+    }
+    
+    document.documentElement.lang = initialLang;
+    document.documentElement.dir = initialLang === "ar" ? "rtl" : "ltr";
+  }, []);
 
   const value: LanguageContextType = {
     language,

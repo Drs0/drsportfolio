@@ -98,6 +98,12 @@ export interface Translations {
   // Education & Location
   education: {
     title: string;
+    certTitle: string;
+    certIssuer: string;
+    certPeriod: string;
+    certDetails: string;
+    certVerify: string;
+    certUrl: string;
     diplomaTitle: string;
     diplomaSchool: string;
     diplomaPeriod: string;
@@ -266,7 +272,13 @@ export const translations: Record<Language, Translations> = {
       },
     },
     education: {
-      title: "Education",
+      title: "Education & Certifications",
+      certTitle: "EF SET English Certificate — B2 Upper Intermediate (60/100)",
+      certIssuer: "EF Standard English Test (EF SET)",
+      certPeriod: "July 2026",
+      certDetails: "CEFR B2 Level • Reading: C2 Proficient (78/100) | Listening: C1 Advanced (64/100) | Writing: B2 (52/100) | Speaking: B1 (45/100)",
+      certVerify: "Verify Certificate",
+      certUrl: "https://cert.efset.org/fRioFk",
       diplomaTitle: "Professional Diploma in Software Development",
       diplomaSchool: "OFPPT - ISGI",
       diplomaPeriod: "September 2020 - July 2022",
@@ -431,7 +443,13 @@ export const translations: Record<Language, Translations> = {
       },
     },
     education: {
-      title: "Formation & Diplômes",
+      title: "Formation & Certifications",
+      certTitle: "Certificat d'Anglais EF SET — B2 Intermédiaire Supérieur (60/100)",
+      certIssuer: "EF Standard English Test (EF SET)",
+      certPeriod: "Juillet 2026",
+      certDetails: "Niveau CECRL B2 • Lecture : C2 (78/100) | Écoute : C1 (64/100) | Écriture : B2 (52/100) | Expression : B1 (45/100)",
+      certVerify: "Vérifier le certificat",
+      certUrl: "https://cert.efset.org/fRioFk",
       diplomaTitle: "Diplôme Technicien Spécialisé en Développement Informatique",
       diplomaSchool: "OFPPT - ISGI",
       diplomaPeriod: "Septembre 2020 - Juillet 2022",
@@ -597,6 +615,12 @@ export const translations: Record<Language, Translations> = {
     },
     education: {
       title: "التعليم والشهادات",
+      certTitle: "شهادة اللغة الإنجليزية EF SET — مستوى B2 فوق المتوسط (60/100)",
+      certIssuer: "اختبار إي إف القياسي للغة الإنجليزية (EF SET)",
+      certPeriod: "يوليو 2026",
+      certDetails: "المستوى الأوروبي الموحد B2 • القراءة: C2 ممتاز (78/100) | الاستماع: C1 متقدم (64/100) | الكتابة: B2 (52/100) | المحادثة: B1 (45/100)",
+      certVerify: "التحقق من الشهادة",
+      certUrl: "https://cert.efset.org/fRioFk",
       diplomaTitle: "دبلوم تقني متخصص في تطوير البرمجيات",
       diplomaSchool: "OFPPT - ISGI",
       diplomaPeriod: "سبتمبر 2020 - يوليو 2022",

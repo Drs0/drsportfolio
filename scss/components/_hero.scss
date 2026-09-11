@@ -1,0 +1,262 @@
+// ==========================================================================
+// Hero Section Component
+// ==========================================================================
+
+.hero-section {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr);
+  gap: 32px;
+  align-items: center;
+  min-height: calc(100vh - 128px);
+  margin-bottom: var(--section-gap);
+}
+
+.hero-copy {
+  display: grid;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+
+  h1 {
+    max-width: 780px;
+    color: var(--on-background);
+    font-size: clamp(3rem, 5vw, 4.9rem);
+    font-weight: 800;
+    line-height: 1.1;
+
+    span {
+      color: var(--primary-container);
+    }
+  }
+
+  p:not(.role-pill) {
+    max-width: 720px;
+    color: var(--on-surface-variant);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+}
+
+.availability,
+.role-pill {
+  width: fit-content;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.available {
+  display: flex;
+  gap: 15px;
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: color-mix(in srgb, var(--secondary), transparent 80%);
+  color: var(--secondary);
+
+  span {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--green);
+    box-shadow: 0 0 14px var(--primary);
+  }
+
+  &.remote span {
+    background: var(--oceon);
+  }
+}
+
+.role-pill {
+  padding: 4px 0;
+  color: var(--primary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: 8px;
+  padding: 12px 28px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.button-primary {
+  background: var(--primary);
+  color: var(--primary-text);
+  box-shadow: var(--shadow);
+}
+
+.button-secondary {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.button-primary:hover,
+.button-secondary:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-strong);
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--on-surface-variant);
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.hero-visual {
+  position: relative;
+}
+
+.portrait-frame {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--outline-variant), transparent 50%);
+  border-radius: 16px;
+  background: url("../assets/imgs/profile.png") no-repeat center/contain;
+  box-shadow: var(--shadow-strong);
+}
+
+.portrait-grid {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50% 50% 42% 42%;
+  background:
+    linear-gradient(transparent 72%, color-mix(in srgb, var(--primary), transparent 55%) 72%),
+    radial-gradient(circle at 50% 18%, var(--surface-highest) 0 13%, transparent 14%),
+    linear-gradient(90deg, transparent 44%, color-mix(in srgb, var(--primary), transparent 30%) 45% 55%, transparent 56%);
+  filter: grayscale(1);
+}
+
+.portrait-terminal {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--outline-variant), transparent 60%);
+  border-radius: 12px;
+  padding: 12px;
+  background: color-mix(in srgb, var(--surface-lowest), transparent 16%);
+  color: var(--primary);
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.social-network {
+  height: 16px;
+}
+
+.socialIcon {
+  display: inline-flex;
+  width: 1rem;
+  height: 1rem;
+  color: currentColor;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+    min-height: auto;
+    margin: 0 0 var(--section-gap);
+    padding: 0 16px;
+  }
+
+  .hero-copy {
+    order: 2;
+    justify-content: center;
+    min-height: auto;
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    p:not(.role-pill) {
+      font-size: 1rem;
+    }
+  }
+
+  .hero-visual {
+    order: 1;
+    display: block;
+    justify-self: center;
+    width: min(76vw, 320px);
+  }
+
+  .portrait-frame {
+    border-radius: 50%;
+  }
+
+  .portrait-terminal {
+    display: none;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .button-primary,
+  .button-secondary {
+    width: 100%;
+  }
+
+  .hero-meta {
+    display: none;
+  }
+
+  .available {
+    flex-direction: column;
+    align-items: center;
+  }
+}

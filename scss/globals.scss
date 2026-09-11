@@ -1,0 +1,21 @@
+// ==========================================================================
+// Portfolio Main SCSS Entry Point
+// Imports variables, base styles, and component partials
+// ==========================================================================
+
+@use "variables";
+@use "base";
+
+// Component Partials
+@use "components/navbar";
+@use "components/toggles";
+@use "components/hero";
+@use "components/skills";
+@use "components/projects";
+@use "components/experience";
+@use "components/education";
+@use "components/contact";
+@use "components/footer";
+@use "components/floating-nav";
+@use "components/cv-modal";
+@use "components/rtl";

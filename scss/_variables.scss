@@ -1,0 +1,52 @@
+// ==========================================================================
+// SCSS Variables
+// ==========================================================================
+
+// Light Theme Variables
+$primary: #1c57bb;
+$primary-container: #3e71d5;
+$secondary: #4c58a5;
+$tertiary: #8d4b00;
+$background: #faf8ff;
+$surface: #faf8ff;
+$surface-lowest: #ffffff;
+$surface-low: #f3f3fc;
+$surface-container: #ededf6;
+$surface-high: #e7e7f0;
+$surface-highest: #e2e2eb;
+$on-background: #191b22;
+$on-surface: #191b22;
+$on-surface-variant: #434653;
+$outline: #737784;
+$outline-variant: #c3c6d5;
+$primary-text: #ffffff;
+$shadow: 0 4px 20px rgb(41 54 129 / 8%);
+$shadow-strong: 0 10px 30px rgb(41 54 129 / 12%);
+$container: 1200px;
+$gutter: 24px;
+$section-gap: 80px;
+$font-sans: Montserrat, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$font-code: "Courier Prime", "SFMono-Regular", Consolas, monospace;
+$green: #56d364;
+$oceon: #4A90E2;
+
+// Dark Theme Variables
+$dark-primary: #b0c6ff;
+$dark-primary-container: #5e8ef4;
+$dark-secondary: #bbc3ff;
+$dark-tertiary: #ffb77d;
+$dark-background: #0a0c14;
+$dark-surface: #111319;
+$dark-surface-lowest: #0c0e14;
+$dark-surface-low: #191b22;
+$dark-surface-container: #1d1f26;
+$dark-surface-high: #282a30;
+$dark-surface-highest: #33353b;
+$dark-on-background: #e2e2eb;
+$dark-on-surface: #e2e2eb;
+$dark-on-surface-variant: #c3c6d5;
+$dark-outline: #8d909e;
+$dark-outline-variant: #434653;
+$dark-primary-text: #002d6e;
+$dark-shadow: 0 0 30px rgb(66 116 217 / 15%);
+$dark-shadow-strong: 0 16px 50px rgb(0 0 0 / 34%);

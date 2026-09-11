@@ -1,0 +1,145 @@
+// ==========================================================================
+// Floating Navigation Pill Component
+// ==========================================================================
+
+.floating-nav {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  z-index: 60;
+
+  &__trigger {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--primary-text);
+    box-shadow: var(--shadow-strong);
+    cursor: pointer;
+    font: inherit;
+    transition:
+      transform 180ms ease,
+      background 180ms ease,
+      box-shadow 180ms ease;
+
+    &:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  &__open-icon,
+  &__close-icon {
+    grid-area: 1 / 1;
+    transition:
+      opacity 160ms ease,
+      transform 180ms ease;
+  }
+
+  &__close-icon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+    font-size: 1rem;
+    font-weight: 900;
+  }
+
+  &.is-open {
+    .floating-nav__open-icon {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.6);
+    }
+
+    .floating-nav__close-icon {
+      opacity: 1;
+      transform: rotate(0) scale(1);
+    }
+  }
+
+  &.is-closing {
+    .floating-nav__open-icon {
+      opacity: 1;
+      transform: rotate(0) scale(1);
+    }
+
+    .floating-nav__close-icon {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.6);
+    }
+
+    .floating-nav__menu {
+      animation: floatingMenuOut 180ms ease both;
+    }
+  }
+
+  &__menu {
+    position: absolute;
+    right: 0;
+    bottom: 72px;
+    display: grid;
+    gap: 4px;
+    width: 256px;
+    transform-origin: right bottom;
+    border: 1px solid color-mix(in srgb, var(--outline-variant), transparent 45%);
+    border-radius: 12px;
+    padding: 16px;
+    background: color-mix(in srgb, var(--surface-high), transparent 8%);
+    box-shadow: var(--shadow-strong);
+    backdrop-filter: blur(12px);
+    animation: floatingMenuIn 220ms ease both;
+
+    a,
+    button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-radius: 8px;
+      padding: 12px;
+      color: var(--on-surface-variant);
+      font-weight: 800;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--surface-highest);
+        color: var(--primary);
+      }
+    }
+  }
+}
+
+@keyframes floatingMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatingMenuOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+@media (max-width: 1024px) {
+  .floating-nav {
+    right: 16px;
+    bottom: 16px;
+
+    &__menu {
+      width: 256px;
+    }
+  }
+}

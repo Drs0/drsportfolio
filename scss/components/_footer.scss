@@ -1,0 +1,39 @@
+// ==========================================================================
+// Footer Component
+// ==========================================================================
+
+.portfolio-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--outline-variant), transparent 40%);
+  padding: 32px max(24px, calc((100% - var(--container)) / 2));
+  background: var(--surface-lowest);
+  color: var(--on-surface-variant);
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-weight: 800;
+  }
+
+  a:hover {
+    color: var(--primary);
+  }
+}
+
+@media (max-width: 1024px) {
+  .portfolio-footer {
+    align-items: center;
+    flex-direction: column;
+    padding: 32px 16px 96px;
+    text-align: center;
+
+    nav {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+}

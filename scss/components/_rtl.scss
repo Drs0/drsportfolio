@@ -1,0 +1,59 @@
+// ==========================================================================
+// Right-to-Left (RTL) Arabic Layout Adjustments
+// ==========================================================================
+
+html[lang="ar"],
+html[dir="rtl"] {
+  direction: rtl;
+  font-family: 'Tajawal', var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+html[dir="rtl"] {
+  .connect-card a .material-symbols {
+    transform: rotate(180deg);
+  }
+
+  .summary-card {
+    border-left: 0;
+    border-right: 4px solid var(--primary);
+  }
+
+  .location-panel,
+  .hero-copy {
+    text-align: right;
+  }
+
+  .timeline-item .timeline-card {
+    text-align: left;
+  }
+
+  .language-toggle__option-name {
+    text-align: right;
+  }
+}
+
+@media (max-width: 1024px) {
+  html[dir="rtl"] {
+    .timeline {
+      margin-left: 0;
+      margin-right: 16px;
+      border-left: 0;
+      border-right: 2px solid var(--primary);
+      padding-left: 0;
+      padding-right: 28px;
+    }
+
+    .timeline-item {
+      &::before {
+        left: auto;
+        right: -38px;
+      }
+
+      &:nth-child(even) .timeline-card,
+      &:nth-child(even) .timeline-list,
+      &:nth-child(odd) .timeline-card {
+        text-align: right;
+      }
+    }
+  }
+}

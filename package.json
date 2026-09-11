@@ -3,10 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "npm run sass:build && concurrently \"npm run sass:watch\" \"next dev\"",
+    "build": "npm run sass:build && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sass:build": "node scripts/compile-scss.js",
+    "sass:watch": "node scripts/compile-scss.js --watch"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -21,8 +23,10 @@
     "@types/nodemailer": "^8.0.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "concurrently": "^10.0.5",
     "eslint": "^9",
     "eslint-config-next": "16.2.2",
+    "sass": "^1.104.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
